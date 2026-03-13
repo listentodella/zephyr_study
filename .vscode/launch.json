@@ -25,6 +25,64 @@
                     }
                 ]
             }
+        },
+        {
+            "name": "UNO Q STM32U585 Debug",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "external",
+            "gdbTarget": "localhost:3333",
+            "swoConfig": {
+                "enabled": false
+            },
+            "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+            "armToolchainPath": "/usr/bin",
+            "gdbPath": "/Applications/ArmGNUToolchain/14.2.rel1/arm-none-eabi/bin/arm-none-eabi-gdb",
+            "device": "STM32U585xx",
+            "svdFile": "${workspaceFolder}/.vscode/STM32U585.svd",
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "parsed",
+            "rttConfig": {
+                "enabled": true,
+                "address": "auto",
+                "decoders": [
+                    {
+                        "port": 0,
+                        "type": "console",
+                        "label": "Zephyr RTT"
+                    }
+                ]
+            },
+            "preLaunchTask": "start-openocd"
+        },
+        {
+            "name": "UNO Q STM32U585 Debug",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "external",
+            "gdbTarget": "localhost:3333",
+            "swoConfig": {
+                "enabled": false
+            },
+            "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+            "armToolchainPath": "/usr/bin",
+            "gdbPath": "/Applications/ArmGNUToolchain/14.2.rel1/arm-none-eabi/bin/arm-none-eabi-gdb",
+            "device": "STM32U585xx",
+            "svdFile": "${workspaceFolder}/.vscode/STM32U585.svd",
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "parsed",
+            "rttConfig": {
+                "enabled": true,
+                "address": "auto",
+                "decoders": [
+                    {
+                        "port": 0,
+                        "type": "console",
+                        "label": "Zephyr RTT"
+                    }
+                ]
+            },
+            "preLaunchTask": "start-openocd",
         }
     ]
 }

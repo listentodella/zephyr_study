@@ -1,0 +1,40 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "start-openocd",
+            "type": "shell",
+            "command": "adb forward tcp:3333 tcp:3333 && adb forward tcp:9090 tcp:9090 && adb shell arduino-debug-network",
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": {
+                    "regexp": "^(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "message": 3
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "Open On-Chip Debugger",
+                    "endsPattern": "Listening on port 3333"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+            }
+        },
+        {
+            "label": "watch-rtt",
+            "type": "shell",
+            "command": "adb forward tcp:9090 tcp:9090 && nc localhost 9090",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "group": "debug"
+            },
+            "isBackground": true,
+            "problemMatcher": [],
+        }
+    ]
+}
